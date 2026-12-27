@@ -40,10 +40,12 @@ Install dependencies:
 
 Run commands from the project root directory.
 
-`python3 generate_data.py`
-`python3 code/part_a.py`
-`python3 code/part_b.py`
-`python3 code/part_c.py`
+```bash
+python3 generate_data.py
+python3 code/part_a.py
+python3 code/part_b.py
+python3 code/part_c.py
+```
 
 Run the scripts in this order because later analysis stages depend on earlier outputs.
 
@@ -107,16 +109,3 @@ The assistant is designed as a Level 2 co-pilot. It provides evidence-based reco
 ## 12. Repository Data Policy
 
 The generated `data/` folder is excluded from the public repository. Users can regenerate the synthetic dataset by running `generate_data.py`.
-
-
-## Dataset Fingerprint
-
-The generated raw dataset is checked using these values:
-
-| Check | Expected value |
-|---|---:|
-| Raw row count | 9,060 |
-| Sum of `items` | 37,016 |
-| Sum of `store_id` | 59,229 |
-
-These values help verify that the generated synthetic dataset matches the expected project dataset.
