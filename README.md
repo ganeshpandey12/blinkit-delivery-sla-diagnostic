@@ -1,44 +1,88 @@
 # Blinkit 10-Minute Delivery SLA Diagnostic
-## Mumbai and Bengaluru
 
-## 1. Project Overview
+**A delivery performance analysis of Mumbai and Bengaluru**
 
-This project analyses delivery performance against Blinkit's 10-minute delivery promise using a synthetic four-week dataset.
+## Project Overview
 
-The analysis identifies delivery bottlenecks, tests differences in delivery performance, builds a regression model, estimates operational improvements and presents an AI-assisted insight workflow.
+This project evaluates delivery performance against Blinkit's 10-minute delivery promise using a synthetic four-week dataset.
 
-**Important:** This is a synthetic educational dataset. Results do not represent verified Blinkit production performance.
+It combines data cleaning, operational KPI analysis, statistical hypothesis testing, regression modelling and an AI-assisted insight workflow to identify delivery bottlenecks and prioritise potential improvements.
 
-## 2. Business Question
+> **Data disclaimer:** This is a synthetic educational project. The findings and estimates do not represent verified Blinkit production data or actual operational performance.
 
-Where is Blinkit's 10-minute promise breaking in Mumbai and Bengaluru, and which three fixes should operations make first?
+## Business Question
 
-## 3. Project Structure
+> Where is Blinkit's 10-minute promise breaking in Mumbai and Bengaluru, and which three fixes should operations make first?
 
-- `generate_data.py` — Generates the synthetic dataset.
-- `code/part_a.py` — Data cleaning and KPI analysis.
-- `code/part_b.py` — Bottleneck analysis and statistical testing.
-- `code/part_c.py` — Regression analysis and estimated improvements.
-- `outputs/` — Generated analysis results and tables.
-- `docs/` — Data dictionary, KPI tree, findings, chart specification and executive memo.
-- `agent/` — Agent specification, grounding pack, baseline run, grounded run and verification log.
+## Executive Summary
 
-The generated `data/` folder is intentionally excluded from the public repository.
+The analysis identifies evening delivery performance as the most significant weakness in the synthetic dataset.
 
-## 4. Requirements
+| Performance indicator | Result |
+|:--|--:|
+| Original dataset | 9,060 rows |
+| Cleaned analysis dataset | 8,734 rows |
+| Inclusive on-time rate (10 minutes or less) | 77.90% |
+| Strict on-time rate (under 10 minutes) | 65.09% |
+| Andheri – Evening (472 orders) | 8.26% |
+| Koramangala – Evening (484 orders) | 30.58% |
+| Whitefield – Lunch (367 orders) | 51.50% |
+| Final regression model R-squared | 0.6790 |
+
+### Estimated Improvement Potential
+
+The model estimates the following potential delivery-time savings across the four-week dataset:
+
+| Priority improvement | Estimated minutes saved |
+|:--|--:|
+| Reduce delivery radius | 9,028.50 |
+| Improve evening-peak rider capacity | 7,017.75 |
+| Improve Fruits & Vegetables picking efficiency | 2,960.51 |
+
+These are model-based estimates, not guaranteed savings. The recommended implementation sequence is: (1) improve evening-peak rider capacity, (2) reduce delivery radius and (3) improve Fruits & Vegetables picking efficiency. Evening capacity comes first because of the severity of evening SLA failures.
+
+## Analytical Workflow
+
+| Component | Description |
+|:--|:--|
+| Part A – Data and KPIs | Data quality checks, cleaning and KPI calculations |
+| Part B – Bottleneck analysis | Performance segmentation and Welch's t-tests |
+| Part C – Predictive analysis | Multiple linear regression, improvement estimates and residual analysis |
+| Part D – AI-assisted insights | Agent specification, grounding, response verification, chart specification and executive memo |
+
+## Project Structure
+
+```text
+Blinkit_Delivery_SLA_Project/
+├── agent/          # Agent specification, grounding and verification
+├── code/           # Part A, B and C analysis scripts
+├── data/           # Generated dataset (excluded from Git)
+├── docs/           # Data dictionary, KPI tree, findings and reports
+├── notebooks/      # Project notebooks
+├── outputs/        # Analysis results and generated tables
+├── reports/        # Supporting project reports
+├── generate_data.py
+├── helpers.py
+├── README.md
+└── .gitignore
+```
+
+## Requirements
 
 - Python 3.9 or later
 - pandas
-- numpy
-- scipy
+- NumPy
+- SciPy
 
-Install dependencies:
+Install the required libraries:
 
-`pip install pandas numpy scipy`
+```bash
+pip install pandas numpy scipy
+```
 
-## 5. How to Run
+## Reproducing the Analysis
 
-Run commands from the project root directory.
+Run these commands from the project root directory, in the order shown:
 
 ```bash
 python3 generate_data.py
@@ -47,65 +91,69 @@ python3 code/part_b.py
 python3 code/part_c.py
 ```
 
-Run the scripts in this order because later analysis stages depend on earlier outputs.
+The data-generation script creates the synthetic input dataset. Parts A, B and C then perform the analysis sequentially and generate their respective outputs.
 
-## 6. Data Cleaning Rules
+The generated `data/` directory is excluded from Git. Regenerate it locally before running the analysis.
 
-- Removes exact duplicate rows while retaining the first occurrence.
-- Excludes invalid delivery-time and distance values from the analysis.
-- Identifies blank delivery times.
-- Identifies impossible delivery-time and distance values.
-- Standardises cluster and category spellings.
-- Uses the median of valid observations to replace missing delivery times and distances.
-- Retains a cleaned analysis dataset of 8,734 rows.
+## Data Quality and Cleaning
 
-The median values are calculated from valid observations before replacement.
+The cleaning workflow includes:
 
-## 7. Dataset Fingerprint
+- Removing exact duplicate records while retaining the first occurrence.
+- Identifying blank and impossible delivery-time values.
+- Identifying impossible delivery-distance values.
+- Standardising inconsistent cluster and product-category spellings.
+- Calculating median replacement values from valid observations before replacing missing or invalid values.
+- Producing a cleaned analysis dataset of 8,734 rows.
 
-The original synthetic dataset contains:
+The cleaning process removes duplicate records and handles invalid or missing values according to the project's analysis rules.
 
-- Rows: 9,060
-- Sum of items: 37,016
-- Sum of store IDs: 59,229
+## Dataset Fingerprint
 
-These values provide a basic fingerprint to help verify that the generated input dataset is unchanged.
+The original generated dataset has the following fingerprint:
 
-## 8. Key Findings
+| Check | Value |
+|:--|--:|
+| Original rows | 9,060 |
+| Sum of items | 37,016 |
+| Sum of store IDs | 59,229 |
 
-- Cleaned orders: 8,734.
-- Inclusive on-time delivery rate (10 minutes or less): 77.90%.
-- Strict on-time delivery rate: 65.09%.
-- Andheri Evening on-time rate: 8.26%.
-- Koramangala Evening on-time rate: 30.58%.
-- Whitefield Lunch on-time rate: 51.50%.
+These values provide a basic reproducibility check for the generated input dataset.
 
-The recommended operational priorities are evening-peak rider capacity, delivery-radius reduction and Fruits & Vegetables picking efficiency.
+## Statistical and Modelling Approach
 
-## 9. Statistical and Modelling Notes
+- **KPI analysis:** Measures delivery performance across locations, time bands and product categories.
+- **Welch's t-test:** Tests selected differences in mean delivery times without assuming equal group variances.
+- **Multiple linear regression:** Examines associations between delivery time and selected operational predictors.
+- **Residual analysis:** Highlights clusters where actual delivery times differ from model predictions.
+- **Improvement sizing:** Estimates potential minutes saved using the final model's coefficients.
 
-The project uses Welch's t-test and a multiple linear regression model.
+The final regression model has an R-squared of **0.6790**. Correlations and regression coefficients indicate associations, not proof of causation.
 
-The final regression model has an R-squared of 0.6790.
+## AI-Assisted Insight Workflow
 
-Correlation and regression coefficients indicate associations, not proof of causation. Estimated operational savings are model-based estimates and require real-world validation.
+Part D develops a grounded delivery SLA insight assistant using an agent specification and a project-specific grounding pack.
 
-## 10. AI Assistant Disclosure
+The workflow includes:
 
-An AI-assisted insight workflow was developed using a supplied agent specification and grounding pack.
+- A baseline response without project grounding.
+- A grounded response using approved project findings.
+- Verification of factual claims against output files.
+- Documentation of response defects and limitations.
+- A three-chart dashboard specification and an executive memo.
 
-The baseline and grounded responses were compared. Claims were checked against project output files, and defects were recorded in the verification log.
+The assistant follows a **Level 2 – Co-pilot** autonomy model. It supports human decision-making but does not independently approve or execute operational changes. No external tools are used by the specified assistant.
 
-The assistant is designed as a Level 2 co-pilot. It provides evidence-based recommendations but does not independently approve or execute operational changes.
-
-## 11. Limitations
+## Limitations
 
 - The dataset is synthetic and covers only four weeks.
-- Results cannot be treated as actual Blinkit operational performance.
-- Overall city-level on-time rates are not available.
-- Estimated savings are not guaranteed.
-- Human review is required before operational decisions.
+- Findings cannot be interpreted as actual Blinkit performance.
+- Segment-level results may not represent broader operational conditions.
+- Model-based improvement estimates require validation using real operational data.
+- Human review is required before implementing operational changes.
 
-## 12. Repository Data Policy
+## Repository Data Policy
 
-The generated `data/` folder is excluded from the public repository. Users can regenerate the synthetic dataset by running `generate_data.py`.
+The generated `data/` directory is excluded from the public Git repository to avoid committing generated input data. Run `generate_data.py` to recreate the dataset locally.
+
+All reported findings, analysis outputs and project documentation are intended for educational and analytical demonstration.
