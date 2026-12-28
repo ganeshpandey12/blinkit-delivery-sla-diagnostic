@@ -8,7 +8,6 @@ This project evaluates delivery performance against Blinkit's 10-minute delivery
 
 It combines data cleaning, operational KPI analysis, statistical hypothesis testing, regression modelling and an AI-assisted insight workflow to identify delivery bottlenecks and prioritise potential improvements.
 
-> **Data disclaimer:** This is a synthetic educational project. The findings and estimates do not represent verified Blinkit production data or actual operational performance.
 
 ## Business Question
 
